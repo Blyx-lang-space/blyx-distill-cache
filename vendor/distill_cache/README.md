@@ -2,7 +2,9 @@
 
 Seal teacher predictions at a pinned teacher revision and invalidate stale targets when it changes.
 
-Machine learning and evaluation · framework · 0.1.1
+Machine learning and evaluation · framework · 0.1.2
+
+Framework bird: Pine grosbeak male.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- teacher 5 cached 5 teacher 6 cached 6 student 6 fi
 ## Try the published project
 
 ```sh
-nest demo distill_cache@0.1.1
+nest demo distill_cache@0.1.2
 blyxc native-run distill_cache-demo/main.blyx
 ```
 
-Install with `nest add distill_cache@0.1.1` and import `vendor::distill_cache::distill_cache`.
+Install with `nest add distill_cache@0.1.2` and import `vendor::distill_cache::distill_cache`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

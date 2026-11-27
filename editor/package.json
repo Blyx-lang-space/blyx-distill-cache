@@ -2,7 +2,7 @@
   "name": "blyx-distill-cache",
   "displayName": "Distill Cache for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Seal teacher predictions at a pinned teacher revision and invalidate stale targets when it changes.",
   "license": "MIT",
   "engines": {
