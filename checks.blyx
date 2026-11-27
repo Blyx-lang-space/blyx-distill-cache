@@ -1,0 +1,39 @@
+use std::cli;
+use vendor::distill_cache::distill_cache;
+
+fn main() {
+    let mut state = distill_cache_start();
+    state = distill_cache_step(state, "teacher", 5.0);
+    println!(distill_cache_command(state));
+    state = distill_cache_step(state, "cached", 5.0);
+    println!(distill_cache_command(state));
+    state = distill_cache_step(state, "teacher", 6.0);
+    println!(distill_cache_command(state));
+    state = distill_cache_step(state, "cached", 6.0);
+    println!(distill_cache_command(state));
+    state = distill_cache_step(state, "student", 6.0);
+    println!(distill_cache_command(state));
+    state = distill_cache_step(state, "finish", 6.0);
+    println!(distill_cache_command(state));
+    println!(len(distill_cache_step([], "bad", 0.0)));
+    println!(distill_cache_command(distill_cache_step(distill_cache_start(), "unrecognized", 0.0)));
+    println!(len(distill_cache_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "teacher");
+    events = args_push(events, "cached");
+    events = args_push(events, "teacher");
+    events = args_push(events, "cached");
+    events = args_push(events, "student");
+    events = args_push(events, "finish");
+    println!(distill_cache_command(distill_cache_replay(events, [5, 5, 6, 6, 6, 6])));
+    let branch_0 = distill_cache_step([0, 0, 0], "teacher", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && distill_cache_command(branch_0) == "generate_targets");
+    let branch_1 = distill_cache_step([1, 0, 0], "cached", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && distill_cache_command(branch_1) == "freeze_targets");
+    let branch_2 = distill_cache_step([2, 0, 0], "student", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && distill_cache_command(branch_2) == "fit_student");
+    let branch_3 = distill_cache_step([2, 0, 0], "teacher", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && distill_cache_command(branch_3) == "invalidate_targets");
+    let branch_4 = distill_cache_step([3, 0, 0], "finish", 0.0);
+    println!(at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && distill_cache_command(branch_4) == "save_student");
+}

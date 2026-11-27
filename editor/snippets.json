@@ -1,0 +1,27 @@
+{
+  "distill_cache_start": {
+    "prefix": "distill_cache_start",
+    "body": "distill_cache_start()",
+    "description": "Distill Cache \u00b7 Seal teacher predictions at a pinned teacher revision and invalidate stale targets when it changes."
+  },
+  "distill_cache_step": {
+    "prefix": "distill_cache_step",
+    "body": "distill_cache_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Distill Cache \u00b7 Seal teacher predictions at a pinned teacher revision and invalidate stale targets when it changes."
+  },
+  "distill_cache_command": {
+    "prefix": "distill_cache_command",
+    "body": "distill_cache_command(${1:snapshot})",
+    "description": "Distill Cache \u00b7 Seal teacher predictions at a pinned teacher revision and invalidate stale targets when it changes."
+  },
+  "distill_cache_replay": {
+    "prefix": "distill_cache_replay",
+    "body": "distill_cache_replay(${1:events}, ${2:values})",
+    "description": "Distill Cache \u00b7 Seal teacher predictions at a pinned teacher revision and invalidate stale targets when it changes."
+  },
+  "Import distill_cache": {
+    "prefix": "use_distill_cache",
+    "body": "use vendor::distill_cache::distill_cache;",
+    "description": "Import the installed Distill Cache module"
+  }
+}
