@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = distill_cache_verify_install();
+    if failed != 0 {
+        stderr_line("distill_cache: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(distill_cache_check_name(failed));
+        process_exit(1);
+    }
+    println!("distill_cache: installation checks passed");
+}
