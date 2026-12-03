@@ -1,0 +1,13 @@
+use std::cli;
+use distill_cache;
+use batch;
+
+fn main() {
+    let first = distill_cache_replay_chunk(distill_cache_start(), args_push(args_push(args_new(), "teacher"), "unrecognized"), [5.0, 0]);
+    let checkpoint = distill_cache_resume(first);
+    let tail = distill_cache_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_push(args_new(), "cached"), "teacher"), "cached"), "student"), "finish"), [5.0, 6.0, 6.0, 6.0, 6.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(distill_cache_command(checkpoint));
+    println!(distill_cache_command(distill_cache_resume(tail)));
+}
